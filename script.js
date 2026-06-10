@@ -1,7 +1,7 @@
 const targetAmount = 170000;
-const personalTarget = 130000;
+const personalTarget = 140000;
 const startDate = new Date(2026, 5, 10);
-const endDate = new Date(2026, 6, 9);
+const endDate = new Date(2026, 6, 4);
 const dayMs = 24 * 60 * 60 * 1000;
 const totalDays = Math.round((endDate - startDate) / dayMs) + 1;
 const storageKey = "july-earning-tracker";
