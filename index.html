@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>July 9 Kyat Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">June 10 to July 9</p>
+        <h1>170,000 Ks plan</h1>
+        <p class="intro">Your Monday money helps cover 40,000 Ks, so your own earning goal is 130,000 Ks.</p>
+      </div>
+
+      <div class="progress-panel" aria-label="Savings progress">
+        <div class="ring" id="progressRing">
+          <span id="progressPercent">0%</span>
+        </div>
+        <div>
+          <p class="muted">Need per day</p>
+          <strong id="dailyNeed">4,334 Ks</strong>
+          <small>Rounded up so you reach the target safely.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Earning dashboard">
+      <div class="stat">
+        <span>Total target</span>
+        <strong>170,000 Ks</strong>
+      </div>
+      <div class="stat">
+        <span>Mom Mondays</span>
+        <strong>40,000 Ks</strong>
+      </div>
+      <div class="stat">
+        <span>You earn</span>
+        <strong>130,000 Ks</strong>
+      </div>
+      <div class="stat accent">
+        <span>Days left</span>
+        <strong id="daysLeft">30</strong>
+      </div>
+    </section>
+
+    <section class="tracker-grid">
+      <form class="money-card" id="moneyForm">
+        <div>
+          <p class="section-kicker">Update Progress</p>
+          <h2>How much do you have now?</h2>
+        </div>
+
+        <label for="currentAmount">Saved or earned so far</label>
+        <div class="input-row">
+          <input id="currentAmount" name="currentAmount" type="number" min="0" step="500" placeholder="0">
+          <span>Ks</span>
+        </div>
+
+        <div class="bar" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <div class="result-row">
+          <div>
+            <span>Remaining</span>
+            <strong id="remainingAmount">170,000 Ks</strong>
+          </div>
+          <div>
+            <span>New daily pace</span>
+            <strong id="newDailyNeed">4,334 Ks</strong>
+          </div>
+        </div>
+      </form>
+
+      <aside class="plan-card">
+        <p class="section-kicker">Quick Math</p>
+        <h2>Today through July 9</h2>
+        <ul class="math-list">
+          <li><span>30 days total</span><strong>Jun 10 - Jul 9</strong></li>
+          <li><span>4 Mondays</span><strong>Jun 15, 22, 29, Jul 6</strong></li>
+          <li><span>Monday support</span><strong>10,000 x 4 = 40,000 Ks</strong></li>
+          <li><span>Your daily earning</span><strong>130,000 / 30 = 4,334 Ks</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="checklist-section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Daily Ticks</p>
+          <h2>Mark each earning day</h2>
+        </div>
+        <button id="resetTicks" type="button">Reset</button>
+      </div>
+      <div class="ticks" id="ticks" aria-label="Daily checklist"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

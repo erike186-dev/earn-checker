@@ -1,0 +1,481 @@
+:root {
+  color-scheme: dark;
+  --bg: #081018;
+  --panel: rgba(15, 26, 36, 0.78);
+  --panel-strong: rgba(20, 34, 45, 0.92);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f8fbff;
+  --muted: #aab8c5;
+  --teal: #2ee6bf;
+  --gold: #f5c451;
+  --rose: #ff6b8a;
+  --blue: #62a7ff;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 16% 18%, rgba(46, 230, 191, 0.25), transparent 28%),
+    radial-gradient(circle at 82% 8%, rgba(245, 196, 81, 0.18), transparent 26%),
+    linear-gradient(135deg, rgba(98, 167, 255, 0.18), transparent 38%),
+    var(--bg);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.hero,
+.dashboard,
+.tracker-grid,
+.checklist-section {
+  margin-bottom: 18px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 380px);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hero-copy,
+.progress-panel,
+.stat,
+.money-card,
+.plan-card,
+.checklist-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-copy {
+  min-height: 320px;
+  padding: clamp(28px, 5vw, 58px);
+  background:
+    linear-gradient(135deg, rgba(46, 230, 191, 0.18), rgba(98, 167, 255, 0.1)),
+    var(--panel);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-copy::after {
+  position: absolute;
+  right: clamp(18px, 8vw, 92px);
+  bottom: clamp(18px, 5vw, 44px);
+  width: 180px;
+  height: 180px;
+  content: "";
+  border: 18px solid rgba(46, 230, 191, 0.62);
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(42deg);
+  opacity: 0.32;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 12px;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 720px;
+  margin-bottom: 18px;
+  font-size: clamp(3rem, 9vw, 6.7rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.1;
+}
+
+.intro {
+  max-width: 520px;
+  margin-bottom: 0;
+  color: #d6e4ef;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.65;
+}
+
+.progress-panel {
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  padding: 30px;
+  background: var(--panel-strong);
+}
+
+.ring {
+  display: grid;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--teal) 0deg, rgba(255, 255, 255, 0.12) 0deg);
+  justify-self: center;
+  position: relative;
+}
+
+.ring::before {
+  position: absolute;
+  inset: 16px;
+  content: "";
+  border-radius: inherit;
+  background: #101c27;
+  border: 1px solid var(--line);
+}
+
+.ring span {
+  position: relative;
+  z-index: 1;
+  font-size: 2.6rem;
+  font-weight: 800;
+}
+
+.muted,
+small,
+.stat span,
+label,
+.result-row span,
+.math-list span {
+  color: var(--muted);
+}
+
+.progress-panel strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 2.1rem;
+}
+
+.progress-panel small {
+  display: block;
+  line-height: 1.5;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  padding: 20px;
+  background: rgba(15, 26, 36, 0.7);
+}
+
+.stat span,
+.stat strong {
+  display: block;
+}
+
+.stat strong {
+  margin-top: 10px;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+}
+
+.stat.accent {
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.22), rgba(255, 107, 138, 0.12));
+}
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: 18px;
+}
+
+.money-card,
+.plan-card,
+.checklist-section {
+  padding: clamp(22px, 4vw, 32px);
+  background: var(--panel);
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.input-row input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: 1.5rem;
+  font-weight: 800;
+  outline: 0;
+}
+
+.input-row span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.bar {
+  height: 14px;
+  margin: 24px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transition: width 240ms ease;
+}
+
+.result-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.result-row div {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.result-row span,
+.result-row strong {
+  display: block;
+}
+
+.result-row strong {
+  margin-top: 8px;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.math-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.math-list li {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.math-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.section-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  margin-bottom: 0;
+}
+
+button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+}
+
+.tick {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+  cursor: pointer;
+}
+
+.tick input {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.tick input::after {
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 8px;
+  height: 14px;
+  content: "";
+  border: solid #071018;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 160ms ease;
+}
+
+.tick input:checked {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+
+.tick input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.tick-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tick-text strong {
+  overflow-wrap: anywhere;
+}
+
+.tick-text span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.tick.monday {
+  border-color: rgba(245, 196, 81, 0.42);
+  background: rgba(245, 196, 81, 0.09);
+}
+
+@media (max-width: 820px) {
+  .hero,
+  .tracker-grid,
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    min-height: 260px;
+  }
+
+  .progress-panel {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .ring {
+    width: 140px;
+  }
+
+  .ring span {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1120px);
+    padding: 10px 0;
+  }
+
+  .hero-copy,
+  .progress-panel,
+  .money-card,
+  .plan-card,
+  .checklist-section {
+    padding: 20px;
+  }
+
+  .progress-panel,
+  .result-row {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
